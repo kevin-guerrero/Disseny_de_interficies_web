@@ -5,6 +5,7 @@ import { PeliculasComponent } from './peliculas/peliculas.component';
 import { JuegosComponent } from './juegos/juegos.component';
 import { GalleryComponent } from './gallery/gallery.component';
 import { AudioPlayerComponent } from './audio-player/audio-player.component';
+import { VideoPlayerComponent } from './video-player/video-player.component';
 
 export const routes: Routes = [
     {
@@ -31,5 +32,9 @@ export const routes: Routes = [
     {
         path: 'audio',
         component: AudioPlayerComponent
+    },
+    {
+        path: 'video',
+        component: VideoPlayerComponent
     }
 ];
