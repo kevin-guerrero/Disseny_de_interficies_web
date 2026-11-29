@@ -1,3 +1,98 @@
 <section class="min-h-screen bg-neutral-950 text-white pt-24 px-10 pb-16">
-    <h1 class="text-5xl font-black uppercase mb-10">Galeria de imagenes</h1>
+  <h1 class="text-5xl font-black uppercase mb-10">Galeria de imagenes</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <figure class="overflow-hidden rounded-xl bg-neutral-900">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="
+            /img-gallery/spider-man-bnd-400.avif 400w,
+            /img-gallery/spider-man-bnd-800.avif 800w,
+            /img-gallery/spider-man-bnd-1200.avif 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+        <img
+          src="/img-gallery/spider-man-bnd-800.webp"
+          srcset="
+            /img-gallery/spider-man-bnd-400.webp 400w,
+            /img-gallery/spider-man-bnd-800.webp 800w,
+            /img-gallery/spider-man-bnd-1200.webp 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          width="1200"
+          height="675"
+          alt="Spider-Man cayendo junto a un rascacielos de cristal al atardecer"
+          loading="eager"
+          class="w-full aspect-video object-cover"
+        />
+      </picture>
+      <figcaption class="p-4 text-sm text-neutral-300">
+        Spider-Man · Brand New Day · AVIF/WebP
+      </figcaption>
+    </figure>
+
+    <figure class="overflow-hidden rounded-xl bg-neutral-900">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="
+            /img-gallery/spider-man-bnd2-400.avif 400w,
+            /img-gallery/spider-man-bnd2-800.avif 800w,
+            /img-gallery/spider-man-bnd2-1200.avif 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+        <img
+          src="/img-gallery/spider-man-bnd2-800.webp"
+          srcset="
+            /img-gallery/spider-man-bnd2-400.webp 400w,
+            /img-gallery/spider-man-bnd2-800.webp 800w,
+            /img-gallery/spider-man-bnd2-1200.webp 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          width="1200"
+          height="675"
+          alt="Spider-Man saltando sobre un grupo de ninjas con katanas ante el skyline de Nueva York"
+          loading="eager"
+          class="w-full aspect-video object-cover"
+        />
+      </picture>
+      <figcaption class="p-4 text-sm text-neutral-300">
+        Spider-Man · Brand New Day · AVIF/WebP
+      </figcaption>
+    </figure>
+
+    <figure class="overflow-hidden rounded-xl bg-neutral-900">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="
+            /img-gallery/spider-man-nwh-400.avif 400w,
+            /img-gallery/spider-man-nwh-800.avif 800w,
+            /img-gallery/spider-man-nwh-1200.avif 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+        <img
+          src="/img-gallery/spider-man-nwh-800.webp"
+          srcset="
+            /img-gallery/spider-man-nwh-400.webp 400w,
+            /img-gallery/spider-man-nwh-800.webp 800w,
+            /img-gallery/spider-man-nwh-1200.webp 1200w
+          "
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          width="1200"
+          height="675"
+          alt="Los tres Spider-Man de No Way Home juntos frente a la ciudad de noche"
+          loading="lazy"
+          class="w-full aspect-video object-cover"
+        />
+      </picture>
+      <figcaption class="p-4 text-sm text-neutral-300">
+        Spider-Man · No Way Home · loading lazy
+      </figcaption>
+    </figure>
+  </div>
 </section>
