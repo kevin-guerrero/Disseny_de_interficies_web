@@ -1,13 +1,50 @@
-<header class="absolute top-0 left-0 w-full z-10 flex items-center justify-between px-10 py-5">
-    <img src="/img-home/brand-new-day-logo.png" alt="Logo de Spider-Man Brand New Day" class="h-10">
+<header
+  class="
+    fixed top-0 left-0 w-full z-30
+    flex items-center justify-between gap-4
+    px-4 py-3
+    min-[601px]:px-6 min-[601px]:py-3.5
+    min-[901px]:px-10 min-[901px]:py-5
+    bg-neutral-950/85 backdrop-blur-sm
+  "
+>
+  <a routerLink="/" aria-label="Ir a la página de inicio de Spider-Man" class="shrink-0">
+    <img src="/img-home/brand-new-day-logo.png" alt="Logo de Spider-Man Brand New Day" class="h-10" />
+  </a>
 
-    <app-navbar></app-navbar>
+  <app-navbar [menuAbierto]="menuAbierto()" (enlacePulsado)="cerrarMenu()"></app-navbar>
 
-    <a href="https://www.cinesa.es"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Compra tus entradas en Cinesa (se abre en una nueva pestaña)"
-       class="bg-red-700 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-red-800">
-        Compra tus entradas
+  <div class="flex items-center gap-3">
+    <a
+      href="https://www.cinesa.es"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Compra tus entradas en Cinesa (se abre en una nueva pestaña)"
+      class="
+        bg-red-700 text-white text-xs font-semibold
+        px-3.5 py-1.5 rounded-full whitespace-nowrap
+        hover:bg-red-800 transition-colors
+        min-[601px]:text-sm min-[601px]:px-5 min-[601px]:py-2
+      "
+    >
+      Compra tus entradas
     </a>
+
+    <button
+      type="button"
+      class="
+        inline-flex min-[901px]:hidden
+        items-center justify-center
+        w-10 h-10 rounded-lg
+        bg-neutral-900 border border-neutral-700
+        text-white text-xl leading-none cursor-pointer
+      "
+      [attr.aria-label]="menuAbierto() ? 'Cerrar el menú de navegación' : 'Abrir el menú de navegación'"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="menu-navegacion"
+      (click)="alternarMenu()"
+    >
+      {{ menuAbierto() ? '✕' : '☰' }}
+    </button>
+  </div>
 </header>

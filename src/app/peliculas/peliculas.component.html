@@ -1,8 +1,23 @@
-<section class="min-h-screen bg-neutral-950 text-white pt-24 px-10 pb-16">
-  <h1 class="text-5xl font-black uppercase mb-10">Peliculas</h1>
+<section
+  class="
+    min-h-screen bg-neutral-950 text-white
+    pt-20 px-4 pb-10
+    min-[601px]:pt-22 min-[601px]:px-6 min-[601px]:pb-12
+    min-[901px]:pt-26 min-[901px]:px-10 min-[901px]:pb-16
+  "
+>
+  <h1
+    class="
+      text-3xl min-[601px]:text-4xl min-[901px]:text-5xl
+      font-black uppercase
+      mb-5 min-[601px]:mb-6 min-[901px]:mb-8
+    "
+  >
+    Peliculas
+  </h1>
 
   <!-- Tasca 1.2: Referencia de plantilla (#cercaInput) -->
-  <div class="flex items-end gap-4 mb-8 max-w-2xl">
+  <div class="flex flex-col min-[601px]:flex-row min-[601px]:items-end gap-4 mb-8 max-w-2xl">
     <div class="flex flex-col gap-1.5 flex-1">
       <label for="cerca-peliculas" class="text-sm font-medium text-neutral-200">
         Buscar por título, actor o director
@@ -14,14 +29,21 @@
         placeholder="Ej. Tobey Maguire, Sam Raimi..."
         [value]="terminoBusqueda()"
         (input)="actualizarBusqueda(cercaInput.value)"
-        class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-2.5 text-white placeholder-neutral-400"
+        class="
+          w-full bg-neutral-900 border border-neutral-700 rounded-lg
+          px-4 py-2.5 text-white placeholder-neutral-400
+        "
       />
     </div>
 
     <button
       type="button"
       (click)="cercaInput.focus()"
-      class="bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg border border-neutral-600 transition-colors cursor-pointer whitespace-nowrap"
+      class="
+        bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold
+        px-5 py-2.5 rounded-lg border border-neutral-600
+        transition-colors cursor-pointer whitespace-nowrap
+      "
     >
       Ir al buscador
     </button>
@@ -53,7 +75,10 @@
           type="button"
           (click)="cerrarDetalle()"
           aria-label="Cerrar ficha de la película seleccionada"
-          class="bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer shrink-0"
+          class="
+            bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg
+            px-3 py-1.5 text-sm font-semibold cursor-pointer shrink-0
+          "
         >
           ✕
         </button>
@@ -61,9 +86,16 @@
     </aside>
   }
 
-  <!-- Tasca 1.1: Componente hijo app-pelicula-card -->
+  <!-- Tasca 3: Grid responsive (1 col. móvil, 2 col. tablet, 3 col. escritorio) -->
   @if (peliculasFiltradas().length > 0) {
-    <section class="grid grid-cols-3 gap-8" aria-label="Listado de películas de Spider-Man">
+    <section
+      class="
+        grid grid-cols-1 gap-5
+        min-[601px]:grid-cols-2 min-[601px]:gap-6
+        min-[901px]:grid-cols-3 min-[901px]:gap-8
+      "
+      aria-label="Listado de películas de Spider-Man"
+    >
       @for (pelicula of peliculasFiltradas(); track pelicula.id) {
         <app-pelicula-card
           [pelicula]="pelicula"

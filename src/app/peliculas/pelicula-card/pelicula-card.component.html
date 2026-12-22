@@ -1,5 +1,8 @@
 <article
-  class="bg-neutral-900 rounded-xl overflow-hidden border transition-colors flex flex-col h-full"
+  class="
+    bg-neutral-900 rounded-xl overflow-hidden border transition-colors
+    flex flex-col h-full
+  "
   [class.border-red-500]="esSeleccionada()"
   [class.border-neutral-800]="!esSeleccionada()"
 >
@@ -21,7 +24,11 @@
       type="button"
       (click)="seleccionar()"
       [attr.aria-pressed]="esSeleccionada()"
-      class="w-full bg-red-700 hover:bg-red-800 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition-colors cursor-pointer"
+      class="
+        w-full bg-red-700 hover:bg-red-800
+        text-white text-sm font-semibold
+        py-2.5 px-4 rounded-lg transition-colors cursor-pointer
+      "
     >
       {{ esSeleccionada() ? 'Película seleccionada' : 'Ver ficha completa' }}
     </button>

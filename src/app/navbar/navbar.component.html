@@ -1,9 +1,97 @@
-<nav aria-label="Navegación principal" class="flex gap-8 text-white text-sm">
-    <a routerLink="/" routerLinkActive="text-red-400 font-semibold" [routerLinkActiveOptions]="{ exact: true }" class="hover:text-red-400">Inicio</a>
-    <a routerLink="/historia" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Historia</a>
-    <a routerLink="/peliculas" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Peliculas</a>
-    <a routerLink="/juegos" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Juegos</a>
-    <a routerLink="/galeria" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Galeria de imagenes</a>
-    <a routerLink="/audio" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Audio</a>
-    <a routerLink="/video" routerLinkActive="text-red-400 font-semibold" class="hover:text-red-400">Video</a>
+<nav
+  id="menu-navegacion"
+  aria-label="Navegación principal"
+  class="
+    text-white text-sm
+    min-[901px]:flex min-[901px]:static min-[901px]:flex-row
+    min-[901px]:gap-7 min-[901px]:p-0
+    min-[901px]:bg-transparent min-[901px]:border-0 min-[901px]:z-auto
+  "
+  [ngClass]="menuAbierto() ? clasesMenuAbierto : clasesMenuCerrado"
+>
+  <a
+    routerLink="/"
+    routerLinkActive="text-red-400 font-semibold"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Inicio
+  </a>
+  <a
+    routerLink="/historia"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Historia
+  </a>
+  <a
+    routerLink="/peliculas"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Peliculas
+  </a>
+  <a
+    routerLink="/juegos"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Juegos
+  </a>
+  <a
+    routerLink="/galeria"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Galeria de imagenes
+  </a>
+  <a
+    routerLink="/audio"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Audio
+  </a>
+  <a
+    routerLink="/video"
+    routerLinkActive="text-red-400 font-semibold"
+    class="
+      py-2 whitespace-nowrap
+      hover:text-red-400 transition-colors
+      min-[901px]:py-0
+    "
+    (click)="alPulsarEnlace()"
+  >
+    Video
+  </a>
 </nav>
