@@ -1,59 +1,46 @@
-# Practica 4
+# P4: Elements d’interactivitat i accessibilitat en webs
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+## 1. `input()`/`output()`, referència de plantilla i accessibilitat
 
-## Development server
+### `input()` / `output()`
+`PeliculasComponent` envia cada pel·lícula a `app-pelicula-card` mitjançant `input.required()`. En prémer **Ver ficha completa**, el fill emet la selecció amb `output()` i el pare mostra la fitxa completa amb un `signal`.
 
-To start a local development server, run:
+![Comunicació input/output](evidence/input-output.png)
 
-```bash
-ng serve
-```
+### Referència de plantilla (`#cercaInput`)
+El botó **Ir al buscador** utilitza `(click)="cercaInput.focus()"` sobre `#cercaInput` per situar directament el focus del teclat al cercador.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+![Referència de plantilla #cercaInput](evidence/referencia-plantilla.png)
 
-## Code scaffolding
+### Millores d'accessibilitat (ARIA i WCAG)
+- `lang="es"`, `<nav aria-label="Navegación principal">`, botons natius `<button>`, `aria-label` als botons d'icona, `aria-expanded` al menú mòbil, `aria-pressed` a les targetes i `aria-live="polite"` al detall.
+- Enllaç **Saltar al contenido principal** (`sr-only focus:not-sr-only`) cap a `<main id="contenido-principal">`.
+- Focus visible (`outline: 3px solid #ffd54a`) i contrast WCAG AA ≥ 4,5:1 (blanc sobre `#0a0a0a`: 19,7:1; `neutral-300` sobre `#171717`: 12,6:1; blanc sobre `red-700`: 6,47:1).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+![Accessibilitat i focus visible](evidence/accessibilitat-focus.png)
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 2. Disseny responsive i explicació dels dos breakpoints
 
-```bash
-ng generate --help
-```
+S'han aplicat dos breakpoints amb Tailwind CSS a `/peliculas` i a la capçalera/menú, sense desbordament horitzontal (`overflow-x-clip`):
 
-## Building
+- **Breakpoint 1 (`min-[601px]` · tauleta, 768 px):** passa d'1 a **2 columnes** i el cercador es col·loca en fila.
+- **Breakpoint 2 (`min-[901px]` · escriptori, 1440 px):** passa a **3 columnes** i mostra la navegació horitzontal completa (per sota de 901 px es mostra el menú hamburguesa).
 
-To build the project run:
+### 1440 px
+![Vista 1440px](evidence/responsive-1440px.png)
 
-```bash
-ng build
-```
+### 768 px
+![Vista 768px](evidence/responsive-768px.png)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 375 px
+![Vista 375px](evidence/responsive-375px.png)
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 3. Comprovació en Chrome i Firefox
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Interactivitat:** selecció de pel·lícules (`input()`/`output()`), filtratge i focus al cercador (`#cercaInput`) i obertura/tancament del menú mòbil funcionen correctament en **Chrome** i **Firefox**.
+- **Navegació amb teclat:** recorregut complet amb `TAB` i `SHIFT+TAB` amb focus visible, i activació de botons i enllaços amb `ENTER` i `ESPAI`, sense `tabindex` positius.
+- **Incidències detectades:** cap incidència en el comportament ni desbordament horitzontal a 375 px, 768 px i 1440 px.
