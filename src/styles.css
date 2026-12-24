@@ -5,6 +5,7 @@
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
+  select:focus-visible,
   video:focus-visible,
   audio:focus-visible {
     outline: 3px solid #ffd54a;
