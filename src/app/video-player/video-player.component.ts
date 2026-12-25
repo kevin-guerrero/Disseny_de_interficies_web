@@ -1,13 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
+import { VideoControlsComponent } from './video-controls/video-controls.component';
 
 @Component({
-  imports: [],
+  imports: [VideoControlsComponent],
   selector: 'app-video-player',
   templateUrl: './video-player.component.html',
 })
 export class VideoPlayerComponent {
-  readonly velocidades = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
-
   reproduciendo = signal(false);
   tiempoActual = signal(0);
   duracion = signal(0);
@@ -67,8 +66,7 @@ export class VideoPlayerComponent {
     this.buscando.set(true);
   }
 
-  alBuscar(video: HTMLVideoElement, evento: Event) {
-    const tiempo = Number((evento.target as HTMLInputElement).value);
+  alBuscar(video: HTMLVideoElement, tiempo: number) {
     this.buscando.set(true);
     this.tiempoActual.set(tiempo);
     video.currentTime = tiempo;
@@ -79,8 +77,7 @@ export class VideoPlayerComponent {
     this.buscando.set(false);
   }
 
-  alCambiarVolumen(video: HTMLVideoElement, evento: Event) {
-    const nuevoVolumen = Number((evento.target as HTMLInputElement).value);
+  alCambiarVolumen(video: HTMLVideoElement, nuevoVolumen: number) {
     video.volume = nuevoVolumen;
     video.muted = nuevoVolumen === 0;
   }
@@ -89,8 +86,7 @@ export class VideoPlayerComponent {
     video.muted = !video.muted;
   }
 
-  alCambiarVelocidad(video: HTMLVideoElement, evento: Event) {
-    const nuevaVelocidad = Number((evento.target as HTMLSelectElement).value);
+  alCambiarVelocidad(video: HTMLVideoElement, nuevaVelocidad: number) {
     video.playbackRate = nuevaVelocidad;
     this.velocidad.set(nuevaVelocidad);
   }

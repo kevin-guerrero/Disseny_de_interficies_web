@@ -1,0 +1,131 @@
+<fieldset
+  class="
+    m-0 min-w-0 border-0
+    rounded-b-lg bg-neutral-950
+    p-3 min-[601px]:p-4
+    space-y-3
+  "
+>
+  <legend class="sr-only">Controles del reproductor de video</legend>
+
+  <p class="flex items-center justify-between gap-3 text-sm text-neutral-300">
+    <label for="progreso-video">Progreso de reproduccion</label>
+    <output for="progreso-video" aria-live="polite">
+      <span class="sr-only">Tiempo actual</span>
+      {{ tiempoActualTexto() }}
+      <span aria-hidden="true"> / </span>
+      <span class="sr-only">Duracion total</span>
+      {{ duracionTexto() }}
+    </output>
+  </p>
+  <input
+    id="progreso-video"
+    class="w-full accent-red-600 cursor-pointer"
+    type="range"
+    min="0"
+    [max]="duracion() || 0"
+    step="0.1"
+    [value]="tiempoActual()"
+    [disabled]="duracion() === 0"
+    [attr.aria-valuetext]="tiempoActualTexto() + ' de ' + duracionTexto()"
+    (pointerdown)="iniciarBusqueda.emit()"
+    (input)="alBuscar($event)"
+    (change)="terminarBusqueda.emit()"
+    (pointerup)="terminarBusqueda.emit()"
+  />
+
+  <p class="flex flex-wrap items-center gap-2 min-[601px]:gap-3">
+    <button
+      type="button"
+      class="
+        bg-red-700 hover:bg-red-800
+        text-white text-sm font-semibold
+        px-3.5 py-2 rounded-lg
+        transition-colors cursor-pointer
+      "
+      [attr.aria-label]="reproduciendo() ? 'Pausar el video' : 'Reproducir el video'"
+      (click)="alternarReproduccion.emit()"
+    >
+      {{ reproduciendo() ? 'Pausar' : 'Reproducir' }}
+    </button>
+
+    <button
+      type="button"
+      class="
+        bg-red-700 hover:bg-red-800
+        text-white text-sm font-semibold
+        px-3.5 py-2 rounded-lg
+        transition-colors cursor-pointer
+      "
+      aria-label="Reiniciar el video"
+      (click)="reiniciar.emit()"
+    >
+      Reiniciar
+    </button>
+
+    <button
+      type="button"
+      class="
+        bg-red-700 hover:bg-red-800
+        text-white text-sm font-semibold
+        px-3.5 py-2 rounded-lg
+        transition-colors cursor-pointer
+      "
+      [attr.aria-pressed]="silenciado()"
+      [attr.aria-label]="silenciado() ? 'Activar el sonido' : 'Silenciar el sonido'"
+      (click)="alternarSilencio.emit()"
+    >
+      {{ silenciado() ? 'Activar sonido' : 'Silenciar' }}
+    </button>
+
+    <label for="volumen-video" class="text-sm text-neutral-300 whitespace-nowrap">
+      Volumen
+    </label>
+    <input
+      id="volumen-video"
+      class="min-w-32 flex-1 accent-red-600 cursor-pointer"
+      type="range"
+      min="0"
+      max="1"
+      step="0.05"
+      [value]="silenciado() ? 0 : volumen()"
+      [attr.aria-valuetext]="silenciado() ? 'Silenciado' : volumenPorcentaje() + '%'"
+      (input)="alCambiarVolumen($event)"
+    />
+  </p>
+
+  <p class="flex flex-wrap items-center gap-3">
+    <label for="velocidad-video" class="text-sm text-neutral-300">Velocidad</label>
+    <select
+      id="velocidad-video"
+      class="
+        bg-neutral-900 border border-neutral-700 rounded-lg
+        px-3 py-2 text-sm text-white
+      "
+      (change)="alCambiarVelocidad($event)"
+    >
+      @for (opcion of velocidades; track opcion) {
+        <option
+          [attr.value]="opcion.toString()"
+          [selected]="velocidad() === opcion"
+        >
+          {{ opcion }}x
+        </option>
+      }
+    </select>
+
+    <button
+      type="button"
+      class="
+        bg-red-700 hover:bg-red-800
+        text-white text-sm font-semibold
+        px-3.5 py-2 rounded-lg
+        transition-colors cursor-pointer
+      "
+      [attr.aria-pressed]="subtitulosActivos()"
+      (click)="alternarSubtitulos.emit()"
+    >
+      {{ subtitulosActivos() ? 'Desactivar subtitulos' : 'Activar subtitulos' }}
+    </button>
+  </p>
+</fieldset>
