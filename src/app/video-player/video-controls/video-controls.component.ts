@@ -18,6 +18,7 @@ export class VideoControlsComponent {
   volumenPorcentaje = input(100);
   velocidad = input(1);
   subtitulosActivos = input(true);
+  bloqueado = input(false);
 
   iniciarBusqueda = output<void>();
   buscar = output<number>();

@@ -1,0 +1,64 @@
+<form
+  class="mt-4 rounded-xl border border-red-700 bg-neutral-950 p-4"
+  aria-labelledby="titulo-pregunta"
+  (submit)="$event.preventDefault(); comprobar.emit()"
+>
+  <h2 id="titulo-pregunta" class="text-lg font-bold mb-2">
+    Video pausado automaticamente
+  </h2>
+  <p class="text-sm text-neutral-300 mb-4">
+    {{ enunciado() }}
+  </p>
+
+  <fieldset class="m-0 min-w-0 border-0 p-0 space-y-2">
+    <legend class="sr-only">Opciones de respuesta</legend>
+    @for (opcion of opciones(); track opcion; let indice = $index) {
+      <label class="flex items-start gap-2 text-sm text-neutral-200 cursor-pointer">
+        <input
+          type="radio"
+          name="pregunta-video"
+          class="mt-1 accent-red-600"
+          [checked]="respuestaElegida() === indice"
+          [disabled]="acertada()"
+          (change)="elegir.emit(indice)"
+        />
+        <span>{{ opcion }}</span>
+      </label>
+    }
+  </fieldset>
+
+  @if (mensaje()) {
+    <p class="mt-3 text-sm text-neutral-200" role="status">
+      {{ mensaje() }}
+    </p>
+  }
+
+  <p class="mt-4 flex flex-wrap gap-2">
+    @if (!acertada()) {
+      <button
+        type="submit"
+        class="
+          bg-red-700 hover:bg-red-800
+          text-white text-sm font-semibold
+          px-3.5 py-2 rounded-lg
+          transition-colors cursor-pointer
+        "
+      >
+        Comprobar
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="
+          bg-red-700 hover:bg-red-800
+          text-white text-sm font-semibold
+          px-3.5 py-2 rounded-lg
+          transition-colors cursor-pointer
+        "
+        (click)="continuar.emit()"
+      >
+        Continuar reproduccion
+      </button>
+    }
+  </p>
+</form>

@@ -1,0 +1,135 @@
+<section
+  class="
+    min-h-screen bg-neutral-950 text-white
+    pt-20 px-4 pb-10
+    min-[601px]:pt-22 min-[601px]:px-6 min-[601px]:pb-12
+    min-[901px]:pt-26 min-[901px]:px-10 min-[901px]:pb-16
+  "
+>
+  <h1
+    class="
+      text-3xl min-[601px]:text-4xl min-[901px]:text-5xl
+      font-black uppercase
+      mb-5 min-[601px]:mb-6 min-[901px]:mb-10
+    "
+  >
+    Video interactivo
+  </h1>
+
+  <article
+    class="
+      grid gap-6
+      min-[901px]:grid-cols-[minmax(0,1.6fr)_minmax(16rem,0.8fr)]
+      min-[901px]:items-start
+    "
+  >
+    <section class="rounded-xl bg-neutral-900 p-4 min-[601px]:p-6">
+      <header class="mb-6">
+        <h2 class="text-xl font-bold mb-2">Spider-Man: Into the Spider-Verse · Leap of Faith</h2>
+        <p class="text-sm text-neutral-400">
+          El tiempo del video activa la informacion, los capitulos y la pregunta.
+        </p>
+      </header>
+
+      <video
+        #reproductor
+        preload="metadata"
+        playsinline
+        class="w-full rounded-t-lg bg-black aspect-video"
+        (loadedmetadata)="alCargarMetadatos(reproductor)"
+        (timeupdate)="alActualizarTiempo(reproductor)"
+        (play)="alReproducir(reproductor)"
+        (pause)="alPausar()"
+        (ended)="alPausar()"
+        (volumechange)="alCambiarEstadoVolumen(reproductor)"
+      >
+        <source src="/video/spider-man-leap-of-faith.mp4" type="video/mp4" />
+        <source src="/video/spider-man-leap-of-faith.webm" type="video/webm" />
+        <track
+          kind="captions"
+          src="/video/spider-man-leap-of-faith.en.vtt"
+          srclang="en"
+          label="English"
+          default
+        />
+        Tu navegador no soporta la reproduccion de video.
+      </video>
+
+      <app-video-controls
+        [reproduciendo]="reproduciendo()"
+        [tiempoActual]="tiempoActual()"
+        [duracion]="duracion()"
+        [tiempoActualTexto]="tiempoActualTexto()"
+        [duracionTexto]="duracionTexto()"
+        [volumen]="volumen()"
+        [silenciado]="silenciado()"
+        [volumenPorcentaje]="volumenPorcentaje()"
+        [velocidad]="velocidad()"
+        [subtitulosActivos]="subtitulosActivos()"
+        [bloqueado]="preguntaPendiente()"
+        (iniciarBusqueda)="alIniciarBusqueda()"
+        (buscar)="alBuscar(reproductor, $event)"
+        (terminarBusqueda)="alTerminarBusqueda(reproductor)"
+        (alternarReproduccion)="alternarReproduccion(reproductor)"
+        (reiniciar)="reiniciar(reproductor)"
+        (alternarSilencio)="alternarSilencio(reproductor)"
+        (cambiarVolumen)="alCambiarVolumen(reproductor, $event)"
+        (cambiarVelocidad)="alCambiarVelocidad(reproductor, $event)"
+        (alternarSubtitulos)="alternarSubtitulos(reproductor)"
+      />
+
+      @if (preguntaVisible()) {
+        <app-pregunta
+          [enunciado]="pregunta.enunciado"
+          [opciones]="pregunta.opciones"
+          [respuestaElegida]="respuestaElegida()"
+          [acertada]="preguntaAcertada()"
+          [mensaje]="mensajePregunta()"
+          (elegir)="elegirRespuesta($event)"
+          (comprobar)="comprobarRespuesta()"
+          (continuar)="continuarReproduccion(reproductor)"
+        />
+      }
+    </section>
+
+    <aside class="space-y-4">
+      <nav
+        class="rounded-xl bg-neutral-900 p-4"
+        aria-label="Capitulos del video"
+      >
+        <h2 class="text-lg font-bold mb-3">Capitulos del video</h2>
+        <ol class="space-y-2">
+          @for (capitulo of capitulos; track capitulo.inicio) {
+            <li>
+              <button
+                type="button"
+                class="
+                  w-full text-left rounded-lg px-3 py-2 text-sm
+                  border transition-colors cursor-pointer
+                "
+                [class.border-red-500]="capituloActivo().inicio === capitulo.inicio"
+                [class.bg-red-950]="capituloActivo().inicio === capitulo.inicio"
+                [class.border-neutral-700]="capituloActivo().inicio !== capitulo.inicio"
+                [class.bg-neutral-950]="capituloActivo().inicio !== capitulo.inicio"
+                [attr.aria-current]="capituloActivo().inicio === capitulo.inicio ? 'true' : null"
+                (click)="irACapitulo(reproductor, capitulo.inicio)"
+              >
+                {{ formatearTiempo(capitulo.inicio) }} · {{ capitulo.titulo }}
+              </button>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <section
+        class="rounded-xl bg-neutral-900 p-4"
+        aria-live="polite"
+        aria-labelledby="titulo-info"
+      >
+        <h2 id="titulo-info" class="text-lg font-bold mb-3">Informacion complementaria</h2>
+        <h3 class="text-base font-semibold text-red-400 mb-2">{{ infoActual().titulo }}</h3>
+        <p class="text-sm text-neutral-300">{{ infoActual().texto }}</p>
+      </section>
+    </aside>
+  </article>
+</section>
