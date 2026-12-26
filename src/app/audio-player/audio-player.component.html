@@ -1,13 +1,111 @@
-<section class="min-h-screen bg-neutral-950 text-white pt-24 px-10 pb-16">
-  <h1 class="text-5xl font-black uppercase mb-10">Reproductor de audio</h1>
+<section
+  class="
+    min-h-screen bg-neutral-950 text-white
+    pt-20 px-4 pb-10
+    min-[601px]:pt-22 min-[601px]:px-6 min-[601px]:pb-12
+    min-[901px]:pt-26 min-[901px]:px-10 min-[901px]:pb-16
+  "
+>
+  <h1
+    class="
+      text-3xl min-[601px]:text-4xl min-[901px]:text-5xl
+      font-black uppercase
+      mb-5 min-[601px]:mb-6 min-[901px]:mb-10
+    "
+  >
+    Reproductor de audio
+  </h1>
 
-  <div class="max-w-xl rounded-xl bg-neutral-900 p-6">
-    <h2 class="text-xl font-bold mb-6">The Spectacular Spider-Man · Theme</h2>
+  <article class="max-w-xl rounded-xl bg-neutral-900 p-4 min-[601px]:p-6">
+    <header class="mb-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-red-400 mb-1">
+        Pista activa
+      </p>
+      <h2 class="text-xl font-bold mb-2">
+        {{ pistaActual().nombre }}
+      </h2>
+      <p class="text-sm text-neutral-400">
+        {{ pistaActual().descripcion }}
+      </p>
+      <p class="text-sm text-neutral-300 mt-2">
+        Duracion: {{ duracionTexto() }}
+      </p>
+    </header>
 
-    <audio controls class="w-full">
-      <source src="/audio/the-spectacular-spider-man.mp3" type="audio/mpeg" />
-      <source src="/audio/the-spectacular-spider-man.ogg" type="audio/ogg" />
+    <audio
+      #reproductor
+      class="w-full"
+      controls
+      preload="metadata"
+      (ended)="alTerminar(reproductor)"
+      (canplay)="reproducirPendiente(reproductor)"
+      (loadedmetadata)="alCargarMetadatos(reproductor)"
+      (error)="alFallarCarga()"
+    >
+      <source [src]="pistaActual().mp3" type="audio/mpeg" />
+      <source [src]="pistaActual().ogg" type="audio/ogg" />
       Tu navegador no soporta la reproduccion de audio.
     </audio>
-  </div>
+
+    <p class="flex flex-wrap gap-2 mt-4">
+      <button
+        type="button"
+        class="
+          bg-red-700 hover:bg-red-800
+          text-white text-sm font-semibold
+          px-3.5 py-2 rounded-lg
+          transition-colors cursor-pointer
+        "
+        (click)="anterior(reproductor)"
+      >
+        Anterior
+      </button>
+      <button
+        type="button"
+        class="
+          bg-red-700 hover:bg-red-800
+          text-white text-sm font-semibold
+          px-3.5 py-2 rounded-lg
+          transition-colors cursor-pointer
+        "
+        (click)="siguiente(reproductor)"
+      >
+        Siguiente
+      </button>
+    </p>
+
+    <nav class="mt-6" aria-label="Lista de reproduccion">
+      <h3 class="text-lg font-bold mb-3">Lista de reproduccion</h3>
+      <ol class="space-y-2">
+        @for (pista of pistas; track pista.id; let indice = $index) {
+          <li>
+            <button
+              type="button"
+              class="
+                w-full text-left rounded-lg px-3 py-2 text-sm
+                border transition-colors cursor-pointer
+              "
+              [class.border-red-500]="indice === indicePista()"
+              [class.bg-red-950]="indice === indicePista()"
+              [class.border-neutral-700]="indice !== indicePista()"
+              [class.bg-neutral-950]="indice !== indicePista()"
+              [attr.aria-current]="indice === indicePista() ? 'true' : null"
+              (click)="seleccionar(reproductor, indice)"
+            >
+              {{ pista.nombre }}
+              @if (indice === indicePista()) {
+                · Activa
+              }
+            </button>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    @if (aviso()) {
+      <p class="mt-4 text-sm text-neutral-200" role="status">
+        {{ aviso() }}
+      </p>
+    }
+  </article>
 </section>
